@@ -1,39 +1,20 @@
 # Navier–Stokes special-case lab
 
-**A reproducible note on transient enstrophy in a special family of smooth, unforced periodic flows. This is not a solution, counterexample, or proof of general regularity for the Navier–Stokes Millennium Prize Problem.** No claim of novelty or Lean verification is made.
+**A reproducible result for a special family of smooth, unforced periodic flows. This is not a solution or counterexample to the Navier–Stokes Millennium Prize Problem. No claim of novelty or Lean verification is made.**
 
-## What the examples show
+## Result
 
-On the 2π-periodic torus, start from the divergence-free fields `(sin y, sin x, 0)` and `(sin y, 0, sin x)`. They have equal pointwise speeds and identical squared powers for each signed helical Fourier mode. Their velocity fields and full spectral tensors are **not** the same. Both flows stay smooth. The planar flow's normalized enstrophy is largest at time zero (exactly 1). The shear flow can instead develop much larger transient enstrophy, even though those initial scalar diagnostics agree.
+On the 2π-periodic torus, compare divergence-free initial data (sin y, sin x, 0) and (sin y, 0, sin x). The two fields have equal pointwise speeds and equal squared powers in each signed helical Fourier mode, but not the same velocity or full spectral tensor. Both flows remain smooth. The planar flow’s normalized enstrophy peaks at 1 at time zero; the matched shear can have much larger transient enstrophy.
 
-The analytic argument proves that the ratio of the two peak enstrophies can be arbitrarily large within this family. At fixed physical viscosity this is obtained by varying the amplitude, not by holding the initial energy fixed across the sequence. It excludes a uniform multiplicative **prediction** of peak enstrophy from those diagnostics alone, not an upper bound or a criterion with richer inputs.
+The analytic bounds allow the ratio of peaks to grow without bound within this family. At fixed physical viscosity this is achieved by varying the amplitude, not by holding the initial energy of the sequence fixed. This rules out a uniformly multiplicatively accurate prediction of peak enstrophy from these diagnostics alone; it does not rule out an upper bound or a criterion with richer inputs.
 
-For angular viscosity ε = 1/4096, the notes derive this all-time enclosure for the shear flow using rational arithmetic and analytic error bounds:
+At angular viscosity ε = 1/4096, the shear’s all-time normalized peak lies in **[41.32577234106213, 41.32577234106214]**. Every maximizer lies in the angular-time interval **[18.1580968092, 18.1580968096]**; uniqueness is not claimed.
 
-| Quantity | Enclosure |
-|---|---:|
-| Maximum spatially averaged squared vorticity | [41.32577234106213, 41.32577234106214] |
-| Angular time containing every maximizer | [18.1580968092, 18.1580968096] |
+## Proof and replay
 
-No uniqueness of the maximizer is claimed. The verification distinguishes the finite interval through angular time 48 from its analytic tail bound. A deliberately short run through time 18 fails the global test, as it should.
+[Download the complete proof and replay archive](navier-stokes-special-case-replay.zip). Extract it and run python3 -B numerics/falsify.py from the extracted folder using Python 3.11+ without optimization. It reproduces the matched, finite, and global-peak JSON evidence using the standard library. The archive includes the derivations, two certificate meshes, a too-short-horizon control that correctly fails, and a time-tail bound. The exploratory CSVs are not inputs to the certificate. The replay checks arithmetic, not the analytic derivation in a proof assistant.
 
-## Read and replay
-
-1. [Initial data, shear reduction, and amplification bounds](proofs/03_matched_shear.md)
-2. [Exact finite-time residual enclosure](proofs/06_finite_certificate.md)
-3. [All-time peak enclosure and falsification controls](proofs/07_global_peak.md)
-
-From the repository root, use **Python 3.11+**, without `-O`:
-
-```sh
-python3 -B numerics/falsify.py
-```
-
-This reproduces the saved matched-data, finite-time, and global-peak JSON files using the standard library. The test includes two certificate meshes, a rejected too-short horizon, and polynomial controls. It validates arithmetic for the stated model; it is not a formal verification of the analytic argument. The included CSVs are separate floating-point exploratory outputs, not certificate inputs. To rerun that optional ODE exploration, `numerics/shear.py` uses NumPy and SciPy.
-
-## Scope and prior art
+## Context
 
 - [Clay Mathematics Institute: official problem statement](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
-- [Jeong and Yoneda: vorticity stretching in a 2½-dimensional setting](https://arxiv.org/abs/2012.14621)
-
-The general 3D existence and smoothness problem remains open. Independent mathematical review is welcome.
+- [Jeong and Yoneda: related vorticity-stretching work](https://arxiv.org/abs/2012.14621)
